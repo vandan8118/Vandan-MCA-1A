@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | MyStore</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav>
+  <a href="/"><b>MyStore</b></a>
+  <a href="/">Products</a>
+  <a href="/cart">Cart (<%= cartCount %>)</a>
+  <a href="/orders">My Orders</a>
+  <% if (isSeller) { %>
+    <a class="right" href="/seller">Seller Panel</a>
+    <a href="/seller/logout">Logout</a>
+  <% } else { %>
+    <a class="right" href="/seller/login">Seller Login</a>
+  <% } %>
+</nav>
+<% if (msg) { %><div class="msg"><%= msg %></div><% } %>
+<main>

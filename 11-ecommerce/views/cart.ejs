@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+<h1>Your Cart</h1>
+<% if (items.length === 0) { %>
+  <p>Cart khali hai. <a href="/">Shopping shuru karein</a></p>
+<% } else { %>
+  <table>
+    <tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr>
+    <% items.forEach(function (i) { %>
+      <tr>
+        <td><%= i.product.name %></td>
+        <td>₹<%= i.product.price %></td>
+        <td>
+          <form class="inline" method="POST" action="/cart/update/<%= i.product.id %>">
+            <input type="number" name="qty" value="<%= i.qty %>" min="0" max="99">
+            <button type="submit">Update</button>
+          </form>
+        </td>
+        <td>₹<%= i.subtotal %></td>
+        <td><form class="inline" method="POST" action="/cart/remove/<%= i.product.id %>"><button class="danger" type="submit">Remove</button></form></td>
+      </tr>
+    <% }); %>
+  </table>
+  <h3>Total: ₹<%= total %></h3>
+  <a class="btn" href="/checkout">Proceed to Payment</a>
+<% } %>
+<%- include('partials/footer') %>

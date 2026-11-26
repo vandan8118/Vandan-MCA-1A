@@ -1,0 +1,7 @@
+<%- include('partials/header') %>
+<h1><%= product.name %></h1>
+<p><b>Price:</b> ₹<%= product.price %></p>
+<p><b>Description:</b> <%= product.description %></p>
+<a class="btn" href="/products/<%= product.id %>/edit">Edit</a>
+<a href="/products">Back</a>
+<%- include('partials/footer') %>

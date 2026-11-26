@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+<h1>My Orders</h1>
+<% if (orders.length === 0) { %><p>Abhi tak koi order nahi hai.</p><% } %>
+<% orders.forEach(function (o) { %>
+  <div class="box">
+    <b><%= o.id %></b> &nbsp;|&nbsp; <%= new Date(o.date).toLocaleString() %> &nbsp;|&nbsp; <b style="color:#047857"><%= o.status %></b>
+    <ul>
+      <% o.items.forEach(function (i) { %><li><%= i.name %> x <%= i.qty %> - ₹<%= i.price * i.qty %></li><% }); %>
+    </ul>
+    <div>Total: <b>₹<%= o.total %></b> | Card: **** <%= o.cardLast4 %> | Txn: <%= o.txnId %></div>
+    <div>Deliver to: <%= o.customer %>, <%= o.address %></div>
+  </div>
+<% }); %>
+<%- include('partials/footer') %>

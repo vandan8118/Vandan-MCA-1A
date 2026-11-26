@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+<h1>Checkout</h1>
+<div class="box">
+  <% items.forEach(function (i) { %><div><%= i.product.name %> x <%= i.qty %> = ₹<%= i.subtotal %></div><% }); %>
+  <h3>Total to pay: ₹<%= total %></h3>
+</div>
+<% errors.forEach(function (e) { %><div class="err"><%= e %></div><% }); %>
+<form class="box form" method="POST" action="/checkout">
+  <label>Full name</label>
+  <input type="text" name="name" value="<%= form.name || '' %>">
+  <label>Delivery address</label>
+  <textarea name="address" rows="2"><%= form.address || '' %></textarea>
+  <label>Card number (demo: koi bhi 16 digit, 0000 par khatam hone wala decline hoga)</label>
+  <input type="text" name="card" placeholder="4242 4242 4242 4242" autocomplete="off">
+  <label>Expiry (MM/YY)</label>
+  <input type="text" name="expiry" placeholder="12/30" autocomplete="off">
+  <label>CVV</label>
+  <input type="password" name="cvv" placeholder="123" autocomplete="off">
+  <button type="submit">Pay ₹<%= total %></button>
+</form>
+<%- include('partials/footer') %>

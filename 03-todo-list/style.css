@@ -1,0 +1,9 @@
+body { font-family: Arial, sans-serif; background: #eef1f5; }
+.app { max-width: 450px; margin: 40px auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.input-row { display: flex; gap: 8px; }
+.input-row input { flex: 1; padding: 8px; }
+button { cursor: pointer; padding: 6px 10px; }
+ul { list-style: none; padding: 0; }
+li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-bottom: 1px solid #ddd; }
+li span { flex: 1; }
+li.done span { text-decoration: line-through; color: #999; }  /* checked task style */

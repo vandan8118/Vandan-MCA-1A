@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<h1>All Products</h1>
+<% if (products.length === 0) { %><p>Abhi koi product nahi hai.</p><% } %>
+<div class="grid">
+  <% products.forEach(function (p) { %>
+    <div class="card">
+      <img src="<%= p.image %>" alt="<%= p.name %>">
+      <div class="body">
+        <h3><%= p.name %></h3>
+        <p><%= p.description %></p>
+        <p class="price">₹<%= p.price %></p>
+        <form method="POST" action="/cart/add/<%= p.id %>"><button type="submit">Add to Cart</button></form>
+      </div>
+    </div>
+  <% }); %>
+</div>
+<%- include('partials/footer') %>

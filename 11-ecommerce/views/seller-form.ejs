@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<% const p = product || {}; %>
+<h1><%= product && product.id ? 'Edit Product' : 'Add Product' %></h1>
+<% if (error) { %><div class="err"><%= error %></div><% } %>
+<!-- Edit hai to /seller/products/:id par jayega, nahi to naya product banega -->
+<form class="box form" method="POST" action="<%= p.id ? '/seller/products/' + p.id : '/seller/products' %>">
+  <label>Name</label>
+  <input type="text" name="name" value="<%= p.name || '' %>">
+  <label>Price (₹)</label>
+  <input type="number" name="price" min="0" step="0.01" value="<%= p.price !== undefined ? p.price : '' %>">
+  <label>Description</label>
+  <textarea name="description" rows="3"><%= p.description || '' %></textarea>
+  <label>Image URL (khali chhodein to automatic image lagegi)</label>
+  <input type="text" name="image" value="<%= p.image || '' %>">
+  <button type="submit">Save</button> <a href="/seller">Cancel</a>
+</form>
+<%- include('partials/footer') %>

@@ -1,0 +1,10 @@
+<%- include('partials/header') %>
+<h1>Feedback</h1>
+<form method="POST" action="/feedback">
+  <textarea name="text" rows="3" placeholder="Apna feedback likhiye"></textarea>
+  <button type="submit">Submit</button>
+</form>
+<h3>Saare feedback</h3>
+<% if (feedbacks.length === 0) { %><p>Abhi koi feedback nahi hai.</p><% } %>
+<ul><% feedbacks.forEach(function (f) { %><li><%= f %></li><% }); %></ul>
+<%- include('partials/footer') %>

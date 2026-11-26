@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+<h1>Contact Us</h1>
+<% if (success) { %><p class="ok">Thank you! Aapka message mil gaya.</p><% } %>
+<% if (error) { %><p class="err"><%= error %></p><% } %>
+<form method="POST" action="/contact">
+  <input type="text" name="name" placeholder="Name">
+  <input type="email" name="email" placeholder="Email">
+  <textarea name="message" rows="4" placeholder="Message"></textarea>
+  <button type="submit">Send</button>
+</form>
+<%- include('partials/footer') %>

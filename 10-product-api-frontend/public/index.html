@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product API Frontend</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Products</h1>
+
+    <!-- Naya product add karne ka form -->
+    <form id="productForm">
+      <input type="text" id="name" placeholder="Name" required>
+      <input type="number" id="price" placeholder="Price" min="0" step="0.01" required>
+      <input type="number" id="rating" placeholder="Rating (0-5)" min="0" max="5" step="0.1" required>
+      <button type="submit">Add Product</button>
+    </form>
+    <p id="msg"></p>
+
+    <!-- Table ki rows JavaScript se banengi (client-side rendering) -->
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Price</th><th>Rating</th></tr></thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

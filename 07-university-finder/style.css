@@ -1,0 +1,7 @@
+body { font-family: Arial, sans-serif; background: #eef1f5; }
+.box { max-width: 800px; margin: 40px auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+input { padding: 8px; width: 60%; }
+button { padding: 8px 16px; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+th { background: #343a40; color: #fff; }

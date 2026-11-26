@@ -1,0 +1,18 @@
+body { font-family: Arial, sans-serif; text-align: center; background: #eef1f5; }
+
+/* 10 x 10 grid */
+#board { display: grid; grid-template-columns: repeat(10, 55px); width: 550px; margin: 0 auto; border: 3px solid #333; }
+
+.cell { height: 55px; font-size: 11px; position: relative; border: 1px solid #999; box-sizing: border-box; padding: 2px; }
+.cell:nth-child(odd)  { background: #fff7d6; }
+.cell:nth-child(even) { background: #d6f0ff; }
+.ladder { background: #c8f7c5 !important; }   /* ladder start */
+.snake  { background: #ffc9c9 !important; }   /* snake head   */
+
+/* Player tokens */
+.token { position: absolute; bottom: 3px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; }
+.p1 { background: crimson; left: 6px; }
+.p2 { background: royalblue; right: 6px; }
+
+.panel { margin: 15px; }
+button { padding: 8px 16px; cursor: pointer; }

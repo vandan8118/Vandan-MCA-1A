@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Concentric Circles</title>
+  <style>
+    /* Container is 60x60 (diameter of the largest circle) */
+    .wrapper { position: relative; width: 60px; height: 60px; margin: 50px auto; }
+
+    /* Every circle is absolutely positioned and centred inside the wrapper */
+    .circle {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;            /* makes a square into a circle */
+    }
+
+    /* diameter = 2 x radius */
+    .c1 { width: 60px; height: 60px; background: crimson; }    /* radius 30px */
+    .c2 { width: 40px; height: 40px; background: gold; }       /* radius 20px */
+    .c3 { width: 20px; height: 20px; background: royalblue; }  /* radius 10px */
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Largest first so smaller circles stack on top -->
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+  </div>
+</body>
+</html>

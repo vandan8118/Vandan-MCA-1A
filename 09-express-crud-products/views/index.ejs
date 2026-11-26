@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+<h1>Products</h1>
+<a class="btn" href="/products/new">+ Add Product</a>
+<br><br>
+<table>
+  <tr><th>ID</th><th>Name</th><th>Price</th><th>Actions</th></tr>
+  <% products.forEach(function (p) { %>
+    <tr>
+      <td><%= p.id %></td><td><%= p.name %></td><td>₹<%= p.price %></td>
+      <td>
+        <a class="btn" href="/products/<%= p.id %>">View</a>
+        <a class="btn" href="/products/<%= p.id %>/edit">Edit</a>
+        <!-- _method=DELETE se form POST hone ke bawajood DELETE route chalega -->
+        <form class="inline" method="POST" action="/products/<%= p.id %>?_method=DELETE">
+          <button class="danger" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  <% }); %>
+</table>
+<%- include('partials/footer') %>

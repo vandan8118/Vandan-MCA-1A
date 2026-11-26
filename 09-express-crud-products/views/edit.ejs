@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+<h1>Edit Product</h1>
+<% if (error) { %><p class="err"><%= error %></p><% } %>
+<!-- Update ke liye PUT method override use ho raha hai -->
+<form method="POST" action="/products/<%= product.id %>?_method=PUT">
+  <input type="text" name="name" value="<%= product.name %>">
+  <input type="number" name="price" value="<%= product.price %>" min="0" step="0.01">
+  <textarea name="description" rows="3"><%= product.description %></textarea>
+  <button type="submit">Update</button> <a href="/products">Cancel</a>
+</form>
+<%- include('partials/footer') %>

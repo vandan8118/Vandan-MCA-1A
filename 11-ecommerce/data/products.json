@@ -1,0 +1,8 @@
+[
+  { "id": 1, "name": "Wireless Headphones", "price": 1999, "description": "Bluetooth over-ear headphones with deep bass.", "image": "https://picsum.photos/seed/headphones/300/200" },
+  { "id": 2, "name": "Smart Watch", "price": 2999, "description": "Fitness tracking, heart rate and notifications.", "image": "https://picsum.photos/seed/watch/300/200" },
+  { "id": 3, "name": "Backpack", "price": 1299, "description": "Water resistant 30L laptop backpack.", "image": "https://picsum.photos/seed/backpack/300/200" },
+  { "id": 4, "name": "Sunglasses", "price": 899, "description": "UV400 protection polarized sunglasses.", "image": "https://picsum.photos/seed/sunglasses/300/200" },
+  { "id": 5, "name": "Running Shoes", "price": 2499, "description": "Lightweight and comfortable daily running shoes.", "image": "https://picsum.photos/seed/shoes/300/200" },
+  { "id": 6, "name": "Water Bottle", "price": 499, "description": "1 litre insulated steel bottle.", "image": "https://picsum.photos/seed/bottle/300/200" }
+]

@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+<h1>Seller Panel</h1>
+<a class="btn" href="/seller/new">+ Add Product</a><br><br>
+<h2>Products</h2>
+<table>
+  <tr><th>ID</th><th>Name</th><th>Price</th><th>Actions</th></tr>
+  <% products.forEach(function (p) { %>
+    <tr>
+      <td><%= p.id %></td><td><%= p.name %></td><td>₹<%= p.price %></td>
+      <td>
+        <a class="btn" href="/seller/products/<%= p.id %>/edit">Edit</a>
+        <form class="inline" method="POST" action="/seller/products/<%= p.id %>/delete"><button class="danger" type="submit">Delete</button></form>
+      </td>
+    </tr>
+  <% }); %>
+</table>
+<h2>All Orders</h2>
+<% if (orders.length === 0) { %><p>Abhi koi order nahi aaya.</p><% } else { %>
+<table>
+  <tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Date</th></tr>
+  <% orders.forEach(function (o) { %>
+    <tr>
+      <td><%= o.id %></td><td><%= o.customer %></td>
+      <td><%= o.items.map(function (i) { return i.name + ' x ' + i.qty; }).join(', ') %></td>
+      <td>₹<%= o.total %></td><td><%= new Date(o.date).toLocaleString() %></td>
+    </tr>
+  <% }); %>
+</table>
+<% } %>
+<%- include('partials/footer') %>
